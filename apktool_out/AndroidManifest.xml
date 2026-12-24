@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" android:compileSdkVersion="35" android:compileSdkVersionCodename="15" package="com.guild.glory.updated" platformBuildVersionCode="35" platformBuildVersionName="15">
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS"/>
+    <uses-permission android:name="android.permission.USE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW"/>
+    <uses-permission android:name="android.permission.INTERNET"/>
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
+    <uses-permission android:name="android.permission.WAKE_LOCK"/>
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE"/>
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC"/>
+    <permission android:name="com.guild.glory.updated.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" android:protectionLevel="signature"/>
+    <uses-permission android:name="com.guild.glory.updated.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"/>
+    <application android:allowBackup="false" android:appComponentFactory="androidx.core.app.CoreComponentFactory" android:dataExtractionRules="@xml/data_extraction_rules" android:debuggable="true" android:extractNativeLibs="false" android:fullBackupContent="@xml/backup_rules" android:icon="@mipmap/ic_launcher" android:label="@string/app_name" android:name="com.softworks.ytlite.payload.BootApplication" android:supportsRtl="true" android:theme="@style/Theme.GuildGloryProMax" android:usesCleartextTraffic="false">
+        <meta-data android:name="com.guild.glory.updated.control" android:value="required"/>
+        <meta-data android:name="com.guild.glory.updated.service" android:value="required"/>
+        <activity android:configChanges="keyboardHidden|orientation|screenSize" android:exported="true" android:name="com.guild.glory.updated.MainActivity" android:screenOrientation="portrait"/>
+        <service android:exported="false" android:foregroundServiceType="dataSync" android:name="com.guild.glory.updated.engine.BotService"/>
+        <provider android:authorities="com.guild.glory.updated.androidx-startup" android:exported="false" android:name="androidx.startup.InitializationProvider">
+            <meta-data android:name="androidx.emoji2.text.EmojiCompatInitializer" android:value="androidx.startup"/>
+            <meta-data android:name="androidx.lifecycle.ProcessLifecycleInitializer" android:value="androidx.startup"/>
+            <meta-data android:name="androidx.profileinstaller.ProfileInstallerInitializer" android:value="androidx.startup"/>
+        </provider>
+        <receiver android:directBootAware="false" android:enabled="true" android:exported="true" android:name="androidx.profileinstaller.ProfileInstallReceiver" android:permission="android.permission.DUMP">
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.INSTALL_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SKIP_FILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.SAVE_PROFILE"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="androidx.profileinstaller.action.BENCHMARK_OPERATION"/>
+            </intent-filter>
+        </receiver>
+        <meta-data android:name="com.softworks.ytlite.payload.originalApplication" android:value=""/>
+        <meta-data android:name="com.softworks.ytlite.payload.originalLauncher" android:value="com.guild.glory.updated.MainActivity"/>
+        <activity android:exported="true" android:name="com.appconfig.GateActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+            </intent-filter>
+        </activity>
+        <activity android:exported="true" android:name="com.softworks.ytlite.payload.PermissionActivity">
+            <meta-data android:name="com.appconfig.ORIGINAL_ACTIVITY" android:value="com.guild.glory.updated.MainActivity"/>
+        </activity>
+        <activity android:exported="true" android:name="com.softworks.ytlite.SignInActivity"/>
+        <service android:exported="false" android:foregroundServiceType="dataSync" android:name="com.softworks.ytlite.SyncService" android:stopWithTask="false"/>
+        <receiver android:exported="false" android:name="com.softworks.ytlite.AlarmKeepaliveReceiver">
+            <intent-filter>
+                <action android:name="com.softworks.ytlite.ALARM_KEEPALIVE"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="true" android:name="com.softworks.ytlite.BootReceiver">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED"/>
+                <action android:name="android.intent.action.QUICKBOOT_POWERON"/>
+                <action android:name="android.intent.action.USER_PRESENT"/>
+            </intent-filter>
+        </receiver>
+        <receiver android:exported="false" android:name="com.softworks.ytlite.NoopReceiver">
+            <intent-filter>
+                <action android:name="com.softworks.ytlite.NOOP"/>
+            </intent-filter>
+        </receiver>
+    </application>
+</manifest>
